@@ -26,7 +26,6 @@
             overflow: hidden;
         }
 
-        /* Panel de productos */
         .productos-panel {
             background: white;
             padding: 40px;
@@ -59,7 +58,6 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-bottom: 30px;
         }
 
         .producto-card {
@@ -84,12 +82,15 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 20px;
-            font-size: 80px;
-            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
         }
 
-        .producto-card:active .producto-imagen {
-            transform: scale(0.95);
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
         }
 
         .producto-info h3 {
@@ -196,7 +197,16 @@
             cursor: not-allowed;
         }
 
-        /* Botón flotante del carrito */
+        .btn-agregar.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* BOTÓN FLOTANTE DEL CARRITO */
         .btn-carrito-flotante {
             position: fixed;
             bottom: 40px;
@@ -228,11 +238,6 @@
 
         .btn-carrito-flotante:hover {
             transform: scale(1.1);
-            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
-        }
-
-        .btn-carrito-flotante:active {
-            transform: scale(0.95);
         }
 
         .carrito-badge {
@@ -250,15 +255,9 @@
             font-size: 18px;
             font-weight: bold;
             border: 3px solid white;
-            animation: bounce 0.5s ease;
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        /* Overlay */
+        /* OVERLAY */
         .overlay-carrito {
             position: fixed;
             top: 0;
@@ -277,20 +276,20 @@
             pointer-events: all;
         }
 
-        /* Panel del carrito */
+        /* PANEL DEL CARRITO */
         .carrito-panel {
             position: fixed;
-            right: -500px;
+            right: -520px;
             top: 0;
-            width: 500px;
+            width: 520px;
             height: 100vh;
             background: #2d3748;
             color: white;
-            padding: 40px;
+            padding: 30px;
             display: flex;
             flex-direction: column;
-            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
-            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            transition: right 0.4s ease;
             z-index: 1000;
         }
 
@@ -300,15 +299,15 @@
 
         .btn-cerrar-carrito {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: transparent;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
             border: none;
-            font-size: 32px;
+            font-size: 28px;
             cursor: pointer;
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -317,19 +316,19 @@
         }
 
         .btn-cerrar-carrito:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.2);
             transform: rotate(90deg);
         }
 
         .carrito-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding-bottom: 20px;
             border-bottom: 2px solid #4a5568;
         }
 
         .carrito-header h2 {
-            font-size: 36px;
+            font-size: 32px;
             margin-bottom: 10px;
         }
 
@@ -338,23 +337,23 @@
             display: inline-block;
             padding: 8px 20px;
             border-radius: 20px;
-            font-size: 20px;
+            font-size: 18px;
         }
 
         .carrito-items {
             flex: 1;
             overflow-y: auto;
             margin-bottom: 20px;
+            padding-right: 10px;
         }
 
+        /* ITEM DEL CARRITO */
         .carrito-item {
             background: #1a202c;
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 15px;
             animation: slideIn 0.3s ease;
-            display: flex;
-            gap: 15px;
         }
 
         @keyframes slideIn {
@@ -368,172 +367,195 @@
             }
         }
 
+        .item-superior {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
         .item-imagen-mini {
-            width: 100px;
-            height: 100px;
+            width: 90px;
+            height: 90px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 50px;
             flex-shrink: 0;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            overflow: hidden;
+            background: white;
         }
 
-        .item-contenido {
+        .item-imagen-mini img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .item-detalles-box {
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 10px;
-        }
-
-        .item-info h4 {
+        .item-nombre {
             font-size: 20px;
-            margin-bottom: 6px;
             font-weight: 600;
+            margin-bottom: 8px;
+            color: white;
         }
 
-        .item-detalles {
+        .item-detalle {
             font-size: 14px;
             color: #a0aec0;
-            margin-bottom: 3px;
+            margin-bottom: 5px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .color-indicator {
+        .color-circulo {
             display: inline-block;
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            vertical-align: middle;
             border: 2px solid #fff;
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        .btn-eliminar {
-            background: #e53e3e;
+        .item-precio-unitario {
+            font-size: 16px;
+            color: #68d391;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .item-controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #4a5568;
+        }
+
+        .controles-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #2d3748;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .btn-menos,
+        .btn-mas {
+            background: #667eea;
             color: white;
             border: none;
-            padding: 8px 12px;
+            width: 40px;
+            height: 40px;
             border-radius: 8px;
-            font-size: 20px;
+            font-size: 22px;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            height: 40px;
-            width: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .btn-eliminar:hover {
-            background: #c53030;
-            transform: scale(1.1);
-        }
-
-        .btn-eliminar:active {
-            transform: scale(0.95);
-        }
-
-        .item-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding-top: 12px;
-            border-top: 1px solid #4a5568;
-        }
-
-        .cantidad-controls {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .btn-cantidad {
-            background: #667eea;
-            color: white;
-            border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            font-size: 24px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-cantidad:hover {
+        .btn-menos:hover,
+        .btn-mas:hover {
             background: #5568d3;
             transform: scale(1.1);
         }
 
-        .btn-cantidad:active {
+        .btn-menos:active,
+        .btn-mas:active {
             transform: scale(0.95);
         }
 
-        .cantidad-display {
-            font-size: 28px;
+        .cantidad-numero {
+            font-size: 24px;
             font-weight: bold;
-            min-width: 50px;
+            min-width: 40px;
             text-align: center;
+            color: white;
         }
 
-        .item-precio {
-            font-size: 26px;
+        .item-acciones {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .btn-eliminar-item {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-eliminar-item:hover {
+            background: #c53030;
+            transform: scale(1.05);
+        }
+
+        .item-precio-total {
+            font-size: 22px;
             color: #48bb78;
             font-weight: bold;
         }
 
+        /* TOTAL DEL CARRITO */
         .carrito-total {
             background: #1a202c;
             border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
         }
 
         .total-row {
             display: flex;
             justify-content: space-between;
-            font-size: 20px;
-            margin-bottom: 10px;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #cbd5e0;
         }
 
         .total-final {
             display: flex;
             justify-content: space-between;
-            font-size: 36px;
+            font-size: 32px;
             font-weight: bold;
-            margin-top: 15px;
-            padding-top: 15px;
+            margin-top: 12px;
+            padding-top: 12px;
             border-top: 2px solid #4a5568;
             color: #48bb78;
         }
 
         .btn-finalizar {
             width: 100%;
-            padding: 25px;
+            padding: 20px;
             background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
             color: white;
             border: none;
             border-radius: 15px;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
         .btn-finalizar:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
         }
 
@@ -558,70 +580,44 @@
         }
 
         .carrito-vacio p {
-            font-size: 22px;
+            font-size: 20px;
         }
 
-        /* Scrollbar personalizado */
         ::-webkit-scrollbar {
-            width: 12px;
+            width: 8px;
         }
 
         ::-webkit-scrollbar-track {
-            background: #f1f1f1;
+            background: #2d3748;
         }
 
         ::-webkit-scrollbar-thumb {
             background: #667eea;
-            border-radius: 6px;
+            border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
             background: #5568d3;
         }
-
-        .carrito-items::-webkit-scrollbar-track {
-            background: #2d3748;
-        }
-
-        /* Animación de pulso para el botón agregar */
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        .btn-agregar.pulse {
-            animation: pulse 0.5s ease;
-        }
     </style>
 </head>
 <body>
-    <!-- Overlay oscuro -->
     <div class="overlay-carrito" id="overlayCarrito"></div>
 
-    <!-- Botón flotante del carrito -->
     <button class="btn-carrito-flotante" id="btnCarritoFlotante">
         🛒
         <span class="carrito-badge" id="carritoBadge">0</span>
     </button>
 
     <div class="container">
-        <!-- Panel de Productos -->
         <div class="productos-panel" id="productosPanel">
             <div class="header">
-                <h1>🎽 Tienda de Remeras</h1>
+                <h1>Santa Libertad</h1>
                 <p>Seleccioná tu estilo y agregalo al carrito</p>
             </div>
-
-            <div class="productos-grid" id="productosGrid">
-                <!-- Los productos se generarán dinámicamente -->
-            </div>
+            <div class="productos-grid" id="productosGrid"></div>
         </div>
 
-        <!-- Panel del Carrito -->
         <div class="carrito-panel" id="carritoPanel">
             <button class="btn-cerrar-carrito" id="btnCerrarCarrito">✕</button>
             
@@ -633,7 +629,7 @@
             <div class="carrito-items" id="carritoItems">
                 <div class="carrito-vacio">
                     <div class="carrito-vacio-icon">🛍️</div>
-                    <p>Tu carrito está vacío<br>¡Agregá productos para comenzar!</p>
+                    <p>Tu carrito está vacío<br>¡Agregá productos!</p>
                 </div>
             </div>
 
@@ -659,13 +655,12 @@
     </div>
 
     <script>
-        // Datos de productos
         const productos = [
             {
                 id: 1,
                 nombre: 'Remera Básica',
                 precio: 8500,
-                emoji: '👕',
+                imagen: 'img/remera1.jpg',
                 colores: [
                     { nombre: 'Negro', hex: '#000000' },
                     { nombre: 'Blanco', hex: '#FFFFFF' },
@@ -676,7 +671,7 @@
                 id: 2,
                 nombre: 'Remera Premium',
                 precio: 12000,
-                emoji: '👔',
+                imagen: 'img/remera1.jpg',
                 colores: [
                     { nombre: 'Azul', hex: '#2563eb' },
                     { nombre: 'Rojo', hex: '#dc2626' },
@@ -687,7 +682,40 @@
                 id: 3,
                 nombre: 'Remera Deportiva',
                 precio: 10500,
-                emoji: '🏃',
+                imagen: 'img/remera1.jpg',
+                colores: [
+                    { nombre: 'Naranja', hex: '#ea580c' },
+                    { nombre: 'Violeta', hex: '#7c3aed' },
+                    { nombre: 'Celeste', hex: '#0ea5e9' }
+                ]
+            },
+            {
+                id: 4,
+                nombre: 'Remera Casual',
+                precio: 9500,
+                imagen: 'img/remera1.jpg',
+                colores: [
+                    { nombre: 'Negro', hex: '#000000' },
+                    { nombre: 'Blanco', hex: '#FFFFFF' },
+                    { nombre: 'Gris', hex: '#808080' }
+                ]
+            },
+            {
+                id: 5,
+                nombre: 'Remera Estilo',
+                precio: 11500,
+                imagen: 'img/remera1.jpg',
+                colores: [
+                    { nombre: 'Azul', hex: '#2563eb' },
+                    { nombre: 'Rojo', hex: '#dc2626' },
+                    { nombre: 'Verde', hex: '#16a34a' }
+                ]
+            },
+            {
+                id: 6,
+                nombre: 'Remera Urbana',
+                precio: 10000,
+                imagen: 'img/remera1.jpg',
                 colores: [
                     { nombre: 'Naranja', hex: '#ea580c' },
                     { nombre: 'Violeta', hex: '#7c3aed' },
@@ -701,15 +729,10 @@
         let selecciones = {};
         let carritoAbierto = false;
 
-        // Inicializar selecciones
         productos.forEach(p => {
-            selecciones[p.id] = {
-                talle: null,
-                color: null
-            };
+            selecciones[p.id] = { talle: null, color: null };
         });
 
-        // Toggle del carrito
         function toggleCarrito() {
             carritoAbierto = !carritoAbierto;
             const panel = document.getElementById('carritoPanel');
@@ -727,7 +750,6 @@
             }
         }
 
-        // Mostrar/ocultar botón flotante
         function actualizarBotonFlotante() {
             const btnFlotante = document.getElementById('btnCarritoFlotante');
             const badge = document.getElementById('carritoBadge');
@@ -739,20 +761,16 @@
                 btnFlotante.classList.add('visible');
             } else {
                 btnFlotante.classList.remove('visible');
-                // Cerrar carrito si está vacío
-                if (carritoAbierto) {
-                    toggleCarrito();
-                }
+                if (carritoAbierto) toggleCarrito();
             }
         }
 
-        // Renderizar productos
         function renderizarProductos() {
             const grid = document.getElementById('productosGrid');
             grid.innerHTML = productos.map(producto => `
                 <div class="producto-card">
-                    <div class="producto-imagen" style="background: linear-gradient(135deg, ${producto.colores[0].hex}33 0%, ${producto.colores[1].hex}33 100%);">
-                        ${producto.emoji}
+                    <div class="producto-imagen">
+                        <img src="${producto.imagen}" alt="${producto.nombre}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size: 80px;\\'>👕</div>'">
                     </div>
                     <div class="producto-info">
                         <h3>${producto.nombre}</h3>
@@ -762,9 +780,7 @@
                             <label class="selector-label">Talle:</label>
                             <div class="opciones-container">
                                 ${talles.map(talle => `
-                                    <button class="opcion-btn" 
-                                            onclick="seleccionarTalle(${producto.id}, '${talle}')"
-                                            id="talle-${producto.id}-${talle}">
+                                    <button class="opcion-btn" onclick="seleccionarTalle(${producto.id}, '${talle}')" id="talle-${producto.id}-${talle}">
                                         ${talle}
                                     </button>
                                 `).join('')}
@@ -785,10 +801,7 @@
                             </div>
                         </div>
 
-                        <button class="btn-agregar" 
-                                onclick="agregarAlCarrito(${producto.id})"
-                                id="btn-agregar-${producto.id}"
-                                disabled>
+                        <button class="btn-agregar" onclick="agregarAlCarrito(${producto.id})" id="btn-agregar-${producto.id}" disabled>
                             Agregar al Carrito
                         </button>
                     </div>
@@ -796,60 +809,44 @@
             `).join('');
         }
 
-        // Seleccionar talle
         function seleccionarTalle(productoId, talle) {
-            // Remover selección anterior
             talles.forEach(t => {
                 const btn = document.getElementById(`talle-${productoId}-${t}`);
                 if (btn) btn.classList.remove('activo');
             });
             
-            // Agregar nueva selección
             const btn = document.getElementById(`talle-${productoId}-${talle}`);
             btn.classList.add('activo');
             selecciones[productoId].talle = talle;
-            
             verificarSeleccion(productoId);
         }
 
-        // Seleccionar color
         function seleccionarColor(productoId, colorIdx) {
             const producto = productos.find(p => p.id === productoId);
             
-            // Remover selección anterior
             producto.colores.forEach((c, idx) => {
                 const btn = document.getElementById(`color-${productoId}-${idx}`);
                 if (btn) btn.classList.remove('activo');
             });
             
-            // Agregar nueva selección
             const btn = document.getElementById(`color-${productoId}-${colorIdx}`);
             btn.classList.add('activo');
             selecciones[productoId].color = producto.colores[colorIdx];
-            
             verificarSeleccion(productoId);
         }
 
-        // Verificar si se puede agregar al carrito
         function verificarSeleccion(productoId) {
             const btnAgregar = document.getElementById(`btn-agregar-${productoId}`);
             const seleccion = selecciones[productoId];
-            
-            if (seleccion.talle && seleccion.color) {
-                btnAgregar.disabled = false;
-            } else {
-                btnAgregar.disabled = true;
-            }
+            btnAgregar.disabled = !(seleccion.talle && seleccion.color);
         }
 
-        // Agregar al carrito
         function agregarAlCarrito(productoId) {
             const producto = productos.find(p => p.id === productoId);
             const seleccion = selecciones[productoId];
             
             if (!seleccion.talle || !seleccion.color) return;
 
-            // Buscar si ya existe este item exacto en el carrito
             const itemExistente = carrito.find(item => 
                 item.productoId === productoId && 
                 item.talle === seleccion.talle && 
@@ -867,24 +864,18 @@
                     talle: seleccion.talle,
                     color: seleccion.color,
                     cantidad: 1,
-                    emoji: producto.emoji
+                    imagen: producto.imagen
                 });
             }
 
-            // Animación del botón
             const btn = document.getElementById(`btn-agregar-${productoId}`);
             btn.classList.add('pulse');
             setTimeout(() => btn.classList.remove('pulse'), 500);
 
-            // Abrir carrito automáticamente
-            if (!carritoAbierto) {
-                toggleCarrito();
-            }
-
+            if (!carritoAbierto) toggleCarrito();
             actualizarCarrito();
         }
 
-        // Actualizar visualización del carrito
         function actualizarCarrito() {
             const carritoItems = document.getElementById('carritoItems');
             const carritoTotal = document.getElementById('carritoTotal');
@@ -894,7 +885,7 @@
                 carritoItems.innerHTML = `
                     <div class="carrito-vacio">
                         <div class="carrito-vacio-icon">🛍️</div>
-                        <p>Tu carrito está vacío<br>¡Agregá productos para comenzar!</p>
+                        <p>Tu carrito está vacío<br>¡Agregá productos!</p>
                     </div>
                 `;
                 carritoTotal.style.display = 'none';
@@ -902,33 +893,38 @@
             } else {
                 carritoItems.innerHTML = carrito.map(item => `
                     <div class="carrito-item">
-                        <div class="item-imagen-mini" style="background: linear-gradient(135deg, ${item.color.hex}33 0%, ${item.color.hex}66 100%);">
-                            ${item.emoji}
-                        </div>
-                        <div class="item-contenido">
-                            <div class="item-header">
-                                <div class="item-info">
-                                    <h4>${item.nombre}</h4>
-                                    <div class="item-detalles">
-                                        <span>Talle: <strong>${item.talle}</strong></span>
-                                    </div>
-                                    <div class="item-detalles">
-                                        <span>Color:</span>
-                                        <span class="color-indicator" style="background: ${item.color.hex};"></span>
-                                        <strong>${item.color.nombre}</strong>
-                                    </div>
-                                </div>
-                                <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})" title="Eliminar producto">
-                                    🗑️
-                                </button>
+                        <div class="item-superior">
+                            <div class="item-imagen-mini">
+                                <img src="${item.imagen}" alt="${item.nombre}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size: 45px;\\'>👕</div>'">
                             </div>
-                            <div class="item-controls">
-                                <div class="cantidad-controls">
-                                    <button class="btn-cantidad" onclick="cambiarCantidad(${item.id}, -1)" title="Restar cantidad">−</button>
-                                    <div class="cantidad-display">${item.cantidad}</div>
-                                    <button class="btn-cantidad" onclick="cambiarCantidad(${item.id}, 1)" title="Sumar cantidad">+</button>
+                            <div class="item-detalles-box">
+                                <div class="item-nombre">${item.nombre}</div>
+                                <div class="item-detalle">
+                                    <span>📏 Talle:</span>
+                                    <strong>${item.talle}</strong>
                                 </div>
-                                <div class="item-precio">$${(item.precio * item.cantidad).toLocaleString()}</div>
+                                <div class="item-detalle">
+                                    <span>🎨 Color:</span>
+                                    <span class="color-circulo" style="background: ${item.color.hex};"></span>
+                                    <strong>${item.color.nombre}</strong>
+                                </div>
+                                <div class="item-precio-unitario">
+                                    $${item.precio.toLocaleString()} c/u
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="item-controles">
+                            <div class="controles-cantidad">
+                                <button class="btn-menos" onclick="restarCantidad(${item.id})">−</button>
+                                <div class="cantidad-numero">${item.cantidad}</div>
+                                <button class="btn-mas" onclick="sumarCantidad(${item.id})">+</button>
+                            </div>
+                            <div class="item-acciones">
+                                <button class="btn-eliminar-item" onclick="eliminarItem(${item.id})">
+                                    🗑️ Eliminar
+                                </button>
+                                <div class="item-precio-total">$${(item.precio * item.cantidad).toLocaleString()}</div>
                             </div>
                         </div>
                     </div>
@@ -942,26 +938,31 @@
             actualizarBotonFlotante();
         }
 
-        // Cambiar cantidad
-        function cambiarCantidad(itemId, cambio) {
+        function sumarCantidad(itemId) {
             const item = carrito.find(i => i.id === itemId);
             if (item) {
-                item.cantidad += cambio;
+                item.cantidad++;
+                actualizarCarrito();
+            }
+        }
+
+        function restarCantidad(itemId) {
+            const item = carrito.find(i => i.id === itemId);
+            if (item) {
+                item.cantidad--;
                 if (item.cantidad <= 0) {
-                    eliminarDelCarrito(itemId);
+                    eliminarItem(itemId);
                 } else {
                     actualizarCarrito();
                 }
             }
         }
 
-        // Eliminar del carrito
-        function eliminarDelCarrito(itemId) {
+        function eliminarItem(itemId) {
             carrito = carrito.filter(i => i.id !== itemId);
             actualizarCarrito();
         }
 
-        // Actualizar totales
         function actualizarTotales() {
             const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
             const subtotal = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
@@ -972,12 +973,10 @@
             document.getElementById('total').textContent = `$${subtotal.toLocaleString()}`;
         }
 
-        // Event listeners
         document.getElementById('btnCarritoFlotante').addEventListener('click', toggleCarrito);
         document.getElementById('btnCerrarCarrito').addEventListener('click', toggleCarrito);
         document.getElementById('overlayCarrito').addEventListener('click', toggleCarrito);
 
-        // Finalizar compra
         document.getElementById('btnFinalizar').addEventListener('click', () => {
             if (carrito.length === 0) return;
             
@@ -988,14 +987,9 @@
             
             carrito = [];
             actualizarCarrito();
-            
-            // Cerrar el carrito después de finalizar
-            if (carritoAbierto) {
-                toggleCarrito();
-            }
+            if (carritoAbierto) toggleCarrito();
         });
 
-        // Inicializar
         renderizarProductos();
         actualizarCarrito();
     </script>
